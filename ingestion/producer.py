@@ -13,7 +13,7 @@ ingestion_timestamp (Pflicht laut Aufgabenstellung), sodass es mit
 unterschiedlichen Flugdaten-Datensätzen funktioniert, ohne den Code
 anpassen zu müssen.
 """
-
+import csv
 import json
 import logging
 import os
