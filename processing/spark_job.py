@@ -32,10 +32,10 @@ POSTGRES_USER = os.environ.get("POSTGRES_USER", "batch_user")
 POSTGRES_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "batch_pw")
 
 COL_DATE = "FL_DATE"
-COL_ORIGIN = "ORIGIN"
-COL_DEST = "DEST"
-COL_DEP_DELAY = "DEP_DELAY"
-COL_ARR_DELAY = "ARR_DELAY"
+COL_ORIGIN = "ORIGIN_AIRPORT"
+COL_DEST = "DESTINATION_AIRPORT"
+COL_DEP_DELAY = "DEPARTURE_DELAY"
+COL_ARR_DELAY = "ARRIVAL_DELAY"
 
 
 def season_from_month(month_col):
@@ -58,6 +58,7 @@ def main():
     raw_path = f"{HDFS_NAMENODE_URL}{HDFS_RAW_PATH}"
     print(f"Lese Raw-Layer aus {raw_path} ...")
     df = spark.read.parquet(raw_path)
+    df = df.withColumn("FL_DATE", F.make_date(F.col("YEAR").cast("int"), F.col("MONTH").cast("int"), F.col("DAY").cast("int")))
 
     df = df.dropDuplicates()
     df = df.dropna(subset=[COL_DATE, COL_ORIGIN, COL_DEST])
