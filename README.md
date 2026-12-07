@@ -1,4 +1,14 @@
+
 # Batch-basierte Datenarchitektur für eine datenintensive Applikation
+
+1. `cp .env.example .env` und Passwort in `.env` setzen
+2. `docker compose up -d --build`
+3. Ergebnis prüfen:
+   `docker exec -it postgres psql -U batch_user -d flight_data -c "SELECT count(*) FROM flight_delay_aggregates;"`
+
+Hinweis nur für GitHub Codespaces: Vor dem Start einmal
+`sudo iptables-legacy -P FORWARD ACCEPT` ausführen,
+sonst können die Container nicht miteinander kommunizieren.
 
 Portfolio-Projekt DLMDWWDE02 – Aufgabe 1: Entwickle eine batch-basierte Datenarchitektur für eine datenintensive Applikation.
 
