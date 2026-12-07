@@ -1,6 +1,8 @@
 
 # Batch-basierte Datenarchitektur für eine datenintensive Applikation
 
+## Start
+
 1. `cp .env.example .env` und Passwort in `.env` setzen
 2. `docker compose up -d --build`
 3. Ergebnis prüfen:
