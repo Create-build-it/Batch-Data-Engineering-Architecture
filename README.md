@@ -68,3 +68,11 @@ Danach:
 ## Reflexion / Making-of
 
 Siehe docs/architecture.md für die Diskussion von Reliability/Scalability/Maintainability, Data Governance und den Trade-offs der gewählten Architektur.
+
+## Hinweis zum Datenvolumen
+
+Die Quelle (Kaggle: "2015 Flight Delays and Cancellations") enthält rund
+5,8 Mio. Zeilen. Das Repository enthält einen Ausschnitt von 200.000 Zeilen
+(`ingestion/data/flights.csv`), mit dem die Pipeline getestet wurde.
+Für den vollständigen Datensatz die Originaldatei von Kaggle in
+`ingestion/data/` legen und die Datei ersetzen.
