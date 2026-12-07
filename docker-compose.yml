@@ -122,6 +122,8 @@ services:
       context: ./processing
       dockerfile: Dockerfile
     container_name: spark-processor
+    env_file:
+      - .env
     depends_on:
       - namenode
       - datanode
