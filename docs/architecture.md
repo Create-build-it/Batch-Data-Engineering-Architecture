@@ -23,4 +23,5 @@ Der Datenfluss verläuft in vier Schichten:
 
 - Reliability: Kafka puffert und repliziert Nachrichten zwischen Ingestion und Storage; der Producer nutzt acks=all und Retries. Der Spark-Job führt einen Upsert (ON CONFLICT ... DO UPDATE) statt reiner Inserts aus, sodass wiederholte oder fehlgeschlagene Batch-Läufe keine Duplikate erzeugen.
 - Scalability: HDFS ist horizontal durch weitere Datanodes erweiterbar, Spark kann durch zusätzliche Worker-Knoten skaliert werden. Jede Komponente läuft als eigener, unabhängiger Container.
-- Maintainability: Klare Trennung in Ingestion/Storage/Processing/Serving, Konfiguration ausschließlich über Umgebungsvariablen, Infrastructure as Code via docker-compose.yml, sodass das g
+- Maintainability: Klare Trennung in Ingestion/Storage/Processing/Serving, Konfiguration ausschließlich über Umgebungsvariablen, Infrastructure as Code via docker-compose.yml, sodass das gesamte System mit einem Befehl reproduzierbar gestartet werden kann.
+ 
