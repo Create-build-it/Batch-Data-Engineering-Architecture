@@ -4,8 +4,12 @@
 ## Start
 
 1. `cp .env.example .env` und Passwort in `.env` setzen
-2. `docker compose up -d --build`
-3. Ergebnis prüfen:
+2. `docker compose up -d --build` (dauert beim ersten Mal einige Minuten)
+3. Falls der `hdfs-loader` beim ersten Start abbricht, weil HDFS noch nicht bereit ist, nach etwa einer Minute `docker compose up -d hdfs-loader` ausführen
+4. Prüfen, ob die Rohdaten in HDFS liegen (ca. 40 Dateien):
+   `docker exec namenode hdfs dfs -count /raw/flights`
+5. Spark-Job ausführen: `docker compose up spark-processor`
+6. Ergebnis prüfen (erwartet: 48946):
    `docker exec -it postgres psql -U batch_user -d flight_data -c "SELECT count(*) FROM flight_delay_aggregates;"`
 
 Hinweis nur für GitHub Codespaces: Vor dem Start einmal
